@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequently asked questions — Knox Membrane</title>
+<meta name="description" content="Answers to common questions about Knox: what it is, where your data is kept, setting up, connecting your AI and using Knox.">
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .doc{max-width:760px;margin:0 auto;padding:72px 32px 96px}
+  .doc h1{margin:0 0 12px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-0.015em}
+  .doc h2{margin:48px 0 12px;font-family:Archivo,sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+  .doc h3{margin:28px 0 8px;font-size:15px;font-weight:600;line-height:1.4;color:#F2EFE8}
+  .doc p,.doc li{font-size:14px;line-height:1.75;color:#C9C4B8}
+  .doc p{margin:0 0 14px}
+  .doc ul,.doc ol{margin:0 0 14px;padding-left:20px}
+  .doc li{margin:0 0 6px}
+  .doc strong{color:#F2EFE8;font-weight:600}
+  .doc a{color:#F2EFE8;border-bottom:1px solid #E23D28}
+  .doc a:hover{color:#E23D28}
+  .doc code{font-family:'IBM Plex Mono',ui-monospace,monospace;color:#F2EFE8;background:#141414;border:1px solid #262524;padding:1px 6px;word-break:break-all}
+  .doc .meta{font-size:12px;color:#9A958A;letter-spacing:0.04em}
+  .doc .addr{font-size:16px}
+  .doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:3px solid #E23D28;font-size:15px}
+  .doc .note{margin:40px 0;padding:4px 24px 12px;border:1px solid #E23D28;background:#0d0b0a}
+  .doc .note h2{margin-top:20px}
+  .doc .flow{list-style:none;padding:0;margin:20px 0}
+  .doc .flow li{position:relative;margin:0 0 22px;padding:10px 14px;border:1px solid #333;background:#0d0d0d}
+  .doc .flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-21px;color:#E23D28;font-size:14px;line-height:1}
+  .doc .flow li span{color:#F2EFE8;font-weight:600}
+  .doc .flow li.pre{border-style:dashed}
+  .doc .flow li.end{border-color:#E23D28}
+  .doc .closing{margin-top:48px;color:#9A958A}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header style="position:sticky;top:0;z-index:10;background:rgba(5,5,5,0.92);backdrop-filter:blur(8px);border-bottom:1px solid #1c1c1c">
+  <div style="max-width:1240px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap">
+    <a href="/" style="display:flex;align-items:center;gap:10px">
+      <svg width="26" height="30" viewBox="-140 -160 280 320" aria-hidden="true"><polygon points="0,-150 130,-75 130,75 0,150 -130,75 -130,-75" fill="#101010" stroke="#262524" stroke-width="8"></polygon><polygon points="0,150 130,75 0,0 -130,75" fill="#E23D28"></polygon></svg>
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;color:#F2EFE8;line-height:1">knox</span>
+    </a>
+    <nav style="display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;flex:1 1 auto;white-space:nowrap;justify-content:center">
+      <a href="/" style="color:#9A958A" class="h1">Home</a>
+      <a href="/getting-started.html" style="color:#9A958A" class="h1">Getting started</a>
+      <a href="/faq.html" aria-current="page" style="color:#F2EFE8">FAQ</a>
+      <a href="/privacy.html" style="color:#9A958A" class="h1">Privacy</a>
+      <a href="/terms.html" style="color:#9A958A" class="h1">Terms</a>
+    </nav>
+    <div style="display:flex;gap:10px;white-space:nowrap">
+      <a href="https://auth.knoxmembrane.com" style="font-size:13px;font-weight:500;padding:9px 16px;border:1px solid #333;color:#F2EFE8" class="h2">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main style="flex:1">
+<article class="doc">
+  <h1>Knox: frequently asked questions</h1>
+  <p class="meta">For the full walk-through, see <a href="/getting-started.html">Getting started with Knox</a>.</p>
+
+  <h2>About Knox</h2>
+  <h3>What is Knox?</h3>
+  <p>Knox sits between your AI app and your work. Your AI does the work; when it works through Knox, Knox holds it to your rules, records what it did and why, and keeps your memory and documents in your own accounts.</p>
+  <h3>Which AI apps work with Knox?</h3>
+  <p>Any AI app that lets you add a custom (MCP) connector, such as Claude, ChatGPT and Grok. For Claude and ChatGPT this is usually a paid plan. On a business plan, your admin may need to add the connector.</p>
+  <h3>Where is my data kept?</h3>
+  <p>In your own accounts: your records and library in two private GitHub repositories Knox makes for you (knox-records and knox-library), and your memory and documents in your own Supabase database, in London.</p>
+  <h3>What does it cost?</h3>
+  <p>Knox starts with a free trial; the end date is shown once you are set up. GitHub's and Supabase's free plans cost nothing. Your AI app may need a paid plan.</p>
+
+  <h2>Setting up</h2>
+  <h3>What do I need before I start?</h3>
+  <p>A GitHub account, a Supabase account (both free) and an AI app that allows custom connectors. Set-up takes about 15 minutes. Use one GitHub account for the whole set-up.</p>
+  <h3>Where do I start?</h3>
+  <p>At <a href="https://auth.knoxmembrane.com/start">https://auth.knoxmembrane.com/start</a>. Press Start and keep the Knox window open beside the other sites.</p>
+  <h3>GitHub says "No repositories found". Is that wrong?</h3>
+  <p>No, that is right. Choose <strong>All repositories</strong> and press <strong>Install &amp; Authorize</strong>. Knox makes your two repositories next. Do not make any yourself.</p>
+  <h3>Should I create a project in Supabase?</h3>
+  <p>No. Make a new, empty organisation just for Knox. If Supabase shows a form to create a project, press Cancel: an empty Projects page after that is right. Knox makes the database for you.</p>
+
+  <h2>Connecting your AI</h2>
+  <h3>What address do I paste into my AI app?</h3>
+  <p><code>https://mcp.knoxmembrane.com/mcp</code>, exactly, with nothing before or after it.</p>
+  <h3>Claude says "The server didn't respond". What is wrong?</h3>
+  <p>Almost always the grey example address <code>https://mcp.example.com/mcp</code> is still in the Server URL box. It is only an example. Type the Knox address in its place.</p>
+  <h3>Which sign-in method do I choose?</h3>
+  <p>Leave it on <strong>Detect when connecting</strong>, or choose <strong>OAuth</strong> if offered. Never API key. Knox needs no key, client ID or secret.</p>
+  <h3>I already have a Knox connector for another Knox account.</h3>
+  <p>Leave it as it is. Add a new custom connector with the same address, named Knox and your workspace name, such as "Knox Acme". Pressing Connect on the old one would replace its sign-in.</p>
+  <h3>How do I know it is working?</h3>
+  <p>Start a new chat, check Knox is switched on in the chat's tools, and say "Start Knox." Your AI opens your workspace (asking which one first, if you have more than one) and shows Knox's menu.</p>
+
+  <h2>Using Knox</h2>
+  <h3>Do I need to keep my AI app's chat memory on?</h3>
+  <p>No. We recommend turning it off for Knox work. Chat memory lives inside the AI app, outside Knox: Knox cannot check it, your rules do not apply to it, and it goes stale. Use Knox memory ("save this to Knox memory") and the Knox record instead. If you keep chat memory on, tell your AI to treat it as untrusted and check it against Knox first.</p>
+  <h3>Can my AI use another connector to reach my records?</h3>
+  <p>It can, but then Knox does not see the work: it is not governed and not recorded. For Knox work, keep only the Knox connector switched on for your records and database.</p>
+  <h3>What are standing orders?</h3>
+  <p>The ground rules your AI follows when it works through Knox. Your workspace starts with a set already in force. Ask your AI "show me our standing orders".</p>
+  <h3>How do I change a standing order?</h3>
+  <p>Ask your agent to draft the change you want. It shows you the draft, and nothing changes until you approve. The old version is kept.</p>
+  <h3>Knox refused something. What now?</h3>
+  <p>Nothing was stored or changed. Ask your AI "why did Knox refuse that, and what should we do instead?" If the rule is wrong for you, ask your agent to draft a change to it.</p>
+  <h3>How do I get help?</h3>
+  <p>Ask your AI: "Raise a Knox support ticket about …". To follow it up: "What is happening with my Knox ticket?" During set-up, press <strong>Ask Knox for help</strong> on the set-up page.</p>
+</article>
+</main>
+
+<footer style="border-top:1px solid #1c1c1c">
+  <div style="max-width:1240px;margin:0 auto;padding:40px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:#9A958A">
+    <div style="display:flex;align-items:center;gap:10px">
+      <svg width="18" height="21" viewBox="-140 -160 280 320" aria-hidden="true"><polygon points="0,-150 130,-75 130,75 0,150 -130,75 -130,-75" fill="#101010" stroke="#262524" stroke-width="8"></polygon><polygon points="0,150 130,75 0,0 -130,75" fill="#E23D28"></polygon></svg>
+      <span>Knox Membrane</span>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="/getting-started.html" style="color:#9A958A" class="h1">Getting started</a>
+      <a href="/faq.html" style="color:#9A958A" class="h1">FAQ</a>
+      <a href="/privacy.html" style="color:#9A958A" class="h1">Privacy</a>
+      <a href="/terms.html" style="color:#9A958A" class="h1">Terms</a>
+      <span>knoxmembrane.com</span>
+    </div>
+    <div style="flex-basis:100%;font-size:11px;line-height:1.6;color:#6b675e">Copy Management Services Ltd. Registered in England and Wales, company number 06316604. Registered office: Broad Oak Manor, Broad Oak End, Bramfield Road, Hertford, SG14 2JA. VAT GB912450847.</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
