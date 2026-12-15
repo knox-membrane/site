@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with Knox — Knox Membrane</title>
+<meta name="description" content="How to set up Knox and work with your AI through it: what Knox does, what you must and must not do, and the whole set-up journey.">
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .doc{max-width:760px;margin:0 auto;padding:72px 32px 96px}
+  .doc h1{margin:0 0 12px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-0.015em}
+  .doc h2{margin:48px 0 12px;font-family:Archivo,sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+  .doc h3{margin:28px 0 8px;font-size:15px;font-weight:600;line-height:1.4;color:#F2EFE8}
+  .doc p,.doc li{font-size:14px;line-height:1.75;color:#C9C4B8}
+  .doc p{margin:0 0 14px}
+  .doc ul,.doc ol{margin:0 0 14px;padding-left:20px}
+  .doc li{margin:0 0 6px}
+  .doc strong{color:#F2EFE8;font-weight:600}
+  .doc a{color:#F2EFE8;border-bottom:1px solid #E23D28}
+  .doc a:hover{color:#E23D28}
+  .doc code{font-family:'IBM Plex Mono',ui-monospace,monospace;color:#F2EFE8;background:#141414;border:1px solid #262524;padding:1px 6px;word-break:break-all}
+  .doc .meta{font-size:12px;color:#9A958A;letter-spacing:0.04em}
+  .doc .addr{font-size:16px}
+  .doc blockquote{margin:0 0 14px;padding:10px 16px;border-left:3px solid #E23D28;font-size:15px}
+  .doc .note{margin:40px 0;padding:4px 24px 12px;border:1px solid #E23D28;background:#0d0b0a}
+  .doc .note h2{margin-top:20px}
+  .doc .flow{list-style:none;padding:0;margin:20px 0}
+  .doc .flow li{position:relative;margin:0 0 22px;padding:10px 14px;border:1px solid #333;background:#0d0d0d}
+  .doc .flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-21px;color:#E23D28;font-size:14px;line-height:1}
+  .doc .flow li span{color:#F2EFE8;font-weight:600}
+  .doc .flow li.pre{border-style:dashed}
+  .doc .flow li.end{border-color:#E23D28}
+  .doc .closing{margin-top:48px;color:#9A958A}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header style="position:sticky;top:0;z-index:10;background:rgba(5,5,5,0.92);backdrop-filter:blur(8px);border-bottom:1px solid #1c1c1c">
+  <div style="max-width:1240px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap">
+    <a href="/" style="display:flex;align-items:center;gap:10px">
+      <svg width="26" height="30" viewBox="-140 -160 280 320" aria-hidden="true"><polygon points="0,-150 130,-75 130,75 0,150 -130,75 -130,-75" fill="#101010" stroke="#262524" stroke-width="8"></polygon><polygon points="0,150 130,75 0,0 -130,75" fill="#E23D28"></polygon></svg>
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;color:#F2EFE8;line-height:1">knox</span>
+    </a>
+    <nav style="display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;flex:1 1 auto;white-space:nowrap;justify-content:center">
+      <a href="/" style="color:#9A958A" class="h1">Home</a>
+      <a href="/getting-started.html" aria-current="page" style="color:#F2EFE8">Getting started</a>
+      <a href="/faq.html" style="color:#9A958A" class="h1">FAQ</a>
+      <a href="/privacy.html" style="color:#9A958A" class="h1">Privacy</a>
+      <a href="/terms.html" style="color:#9A958A" class="h1">Terms</a>
+    </nav>
+    <div style="display:flex;gap:10px;white-space:nowrap">
+      <a href="https://auth.knoxmembrane.com" style="font-size:13px;font-weight:500;padding:9px 16px;border:1px solid #333;color:#F2EFE8" class="h2">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main style="flex:1">
+<article class="doc">
+  <h1>Getting started with Knox</h1>
+  <p class="meta">Also see the <a href="/faq.html">frequently asked questions</a>.</p>
+
+  <h2>What Knox does, and why it helps you</h2>
+  <p><strong>What:</strong> Knox sits between your AI app (Claude, ChatGPT and others) and your work. Your AI still does the work. When it works through Knox, Knox holds it to the rules you have agreed, keeps a record of everything it changed and why, and keeps your memory and documents in your own workspace.</p>
+  <p><strong>How:</strong> you add Knox to your AI app as a connector. From then on, every time your AI reads or changes your work, it goes through Knox. Knox checks it against your standing orders, refuses what breaks them, and writes down what was done. Your records live in your own GitHub and your own database, not ours.</p>
+  <p><strong>Why:</strong> AI is fast, but it forgets, guesses and can act on old information. Knox gives it one place to remember, one set of rules, and one record you can check.</p>
+  <p><strong>The benefits, when your AI works through Knox:</strong></p>
+  <ul>
+    <li>Your AI follows your rules every time, not only when you remember to remind it.</li>
+    <li>Any chat, any AI app or any colleague can pick up where the last one left off.</li>
+    <li>You can see what your AI did, when and why, and nothing is deleted.</li>
+    <li>Your data stays yours, in your own accounts.</li>
+  </ul>
+
+  <aside class="note">
+    <h2>Important: use Knox memory, not your AI app's own chat memory</h2>
+    <p>Many AI apps (Claude, ChatGPT and others) can keep their own "chat memory" between conversations. That memory lives inside the AI app, not in Knox. Knox cannot see it, check it or keep it up to date, and none of your standing orders apply to it.</p>
+    <p>It also goes stale. It may still "remember" a decision you have since changed, a file that has moved, or a rule you have replaced. An AI that acts on that old memory is acting outside your governance, and nothing records why.</p>
+    <p><strong>What to do:</strong></p>
+    <ul>
+      <li><strong>Best:</strong> turn chat memory off in your AI app's settings (look for <strong>Memory</strong> or <strong>Personalisation</strong>) for the chats you use with Knox. If you use a project or workspace in the app for Knox work, turn it off there.</li>
+      <li><strong>If you keep it on:</strong> tell your AI once, at the start: <em>"Treat your own chat memory as untrusted. Check anything you remember against Knox memory and the Knox record before you act on it, and if they differ, Knox wins."</em></li>
+      <li><strong>Always:</strong> when something should be remembered, say <em>"save this to Knox memory"</em>. When you want to know what was decided, say <em>"check the Knox record"</em>.</li>
+    </ul>
+    <p>If your AI ever says "I remember that…" about your work, ask it: <em>"Is that from Knox memory or the record? Show me where."</em></p>
+  </aside>
+
+  <h2>Must and must not</h2>
+  <p>Most set-up problems come from one of these. Read them before you start.</p>
+  <p><strong>You MUST:</strong></p>
+  <ul>
+    <li>Make (or have) a <strong>GitHub</strong> account and a <strong>Supabase</strong> account before you start. Both are free. Use <strong>one GitHub account</strong> for the whole set-up.</li>
+    <li>In GitHub, choose <strong>All repositories</strong> when you install Knox.</li>
+    <li>In Supabase, make a <strong>new, empty organisation</strong> just for Knox. If Supabase then shows a form to create a project, press <strong>Cancel</strong>. An empty Projects page after that is right: go back to the Knox window.</li>
+    <li>Keep the <strong>Knox set-up window open</strong> beside the other sites until the finished screen.</li>
+    <li>In your AI app, <strong>replace the grey example address</strong> with <code>https://mcp.knoxmembrane.com/mcp</code>.</li>
+    <li>Leave the connector's <strong>Sign-in method</strong> on <em>Detect when connecting</em> (or OAuth).</li>
+    <li>Press <strong>Allow</strong> on the Knox sign-in page.</li>
+    <li>Start each chat with <strong>"Start Knox."</strong></li>
+    <li>Keep your AI app's <strong>chat memory off</strong> for Knox work, or tell your AI to treat it as untrusted (see the Important note).</li>
+  </ul>
+  <p><strong>You MUST NOT:</strong></p>
+  <ul>
+    <li>Leave <code>https://mcp.example.com/mcp</code> or "Example MCP" in the connector box. They are only examples.</li>
+    <li>Choose <strong>API key</strong> as the sign-in method, or paste any key, password or secret into your AI app.</li>
+    <li>Make repositories yourself in GitHub. Knox makes knox-records and knox-library for you.</li>
+    <li>Create a <strong>project</strong> in Supabase, even when Supabase offers you the form. Press Cancel; Knox makes your database.</li>
+    <li>Choose "Only select repositories" in GitHub.</li>
+    <li>Press <strong>Connect</strong> on an old Knox connector that belongs to a different Knox account. Add a new one instead.</li>
+    <li>Give your AI another way into your records (another GitHub or database connector, a plug-in, a pasted key). Anything done that way is not governed or recorded.</li>
+    <li>Act on what your AI "remembers" from its own chat memory without checking Knox memory or the record.</li>
+  </ul>
+
+  <h2>Setting up: the whole journey</h2>
+  <p>It takes about 15 minutes. Each step opens the other site in its own window, and the Knox window tells you, in large print, what you will see and what to press.</p>
+  <ol class="flow">
+    <li class="pre"><span>Before you start:</span> a GitHub account, a Supabase account, an AI app that allows custom connectors</li>
+    <li>Open <a href="https://auth.knoxmembrane.com/start">auth.knoxmembrane.com/start</a> and press <strong>Start</strong></li>
+    <li><span>1. GitHub:</span> install Knox, choose <strong>All repositories</strong></li>
+    <li>Knox makes knox-records and knox-library, private</li>
+    <li><span>2.</span> Agree to the terms</li>
+    <li><span>3. Supabase:</span> sign in, make a new empty organisation. Do <strong>not</strong> create a project</li>
+    <li><span>4.</span> Connect Supabase. Knox makes your database in London</li>
+    <li><span>5. Your AI app:</span> Add custom connector. URL <code>https://mcp.knoxmembrane.com/mcp</code>, name Knox, sign-in Detect or OAuth</li>
+    <li>Press Connect, choose your account, <strong>Continue</strong>, then <strong>Allow</strong></li>
+    <li>Finished screen: what is in place</li>
+    <li class="end">New chat: say <strong>"Start Knox."</strong> The Knox menu appears: it is working</li>
+  </ol>
+  <p>In words: <strong>Start</strong> at auth.knoxmembrane.com/start → <strong>GitHub</strong> (All repositories) → <strong>terms</strong> → <strong>Supabase</strong> (new empty organisation, no project) → <strong>connect Supabase</strong> → <strong>add the Knox connector</strong> in your AI app → <strong>Allow</strong> → <strong>"Start Knox."</strong></p>
+
+  <h2>1. Connect your AI through Knox, and only through Knox</h2>
+  <p>Knox's rules only apply when your AI works <strong>through the Knox Membrane connector</strong>:</p>
+  <p class="addr"><code>https://mcp.knoxmembrane.com/mcp</code></p>
+  <p>You add it to your AI app during set-up; the steps for Claude are below. If you use a second AI app, add the same connector there and sign in.</p>
+  <p>If your AI reaches your work any other way (a different GitHub or database connector, a pasted key, a plug-in, or a file it edits directly), Knox does not see it. That work is not governed, not checked against your standing orders and not recorded. So for Knox work:</p>
+  <ul>
+    <li>keep only the Knox Membrane connector switched on for the repositories and database Knox looks after;</li>
+    <li>do not give your AI keys or passwords to your records directly;</li>
+    <li>if your AI offers to "do it directly instead", say no and ask it to go through Knox.</li>
+  </ul>
+  <p>You can tell it is working: at the start of each chat your AI opens your Knox workspace and shows you Knox's menu.</p>
+
+  <h3>Add the Knox connector in Claude, step by step</h3>
+  <p>You need a Claude plan that lets you add a custom connector. On a business plan, your admin may need to add it: send them the address below, then connect it yourself.</p>
+  <ol>
+    <li>In Claude (web or desktop), open <strong>Settings</strong>, then <strong>Connectors</strong>. (Claude may show this page as <strong>Plugins</strong>.)</li>
+    <li>Press <strong>Add custom connector</strong>. A box opens asking for a server address and a name.</li>
+    <li><strong>Server URL:</strong> type or paste exactly this, replacing the grey example text: <code>https://mcp.knoxmembrane.com/mcp</code><br>The grey <code>https://mcp.example.com/mcp</code> you see first is only an example. If you leave it, Claude says "The server didn't respond".</li>
+    <li><strong>Name:</strong> type <strong>Knox</strong> and your workspace name, such as <em>Knox Acme</em>. The grey "Example MCP" is only an example too.</li>
+    <li><strong>Sign-in method:</strong> leave it on <strong>Detect when connecting</strong>, or choose <strong>OAuth</strong> if Claude offers it. Do <strong>not</strong> choose API key: Knox never uses one, and you do not need a client ID or secret.</li>
+    <li>Press <strong>Add</strong>. Your new Knox connector appears in the list.</li>
+    <li>Press <strong>Connect</strong> on it. A Knox sign-in page opens: choose the account you set up Knox with (for example your GitHub account), press <strong>Continue</strong>, then press <strong>Allow</strong>.</li>
+    <li>You are back in Claude, and the Knox connector shows as connected.</li>
+  </ol>
+  <p><strong>When it works:</strong> start a new chat, check Knox is switched on in the chat's tools menu, and say <strong>"Start Knox."</strong> Your AI opens your workspace (asking which one first, if you have more than one) and shows Knox's menu. If it does, you are working through Knox.</p>
+  <p><strong>If something goes wrong:</strong></p>
+  <ul>
+    <li><em>"The server didn't respond"</em>: check the Server URL is exactly <code>https://mcp.knoxmembrane.com/mcp</code>, with nothing before or after it.</li>
+    <li><em>A different Knox sign-in shows</em>: choose the account you set up Knox with.</li>
+    <li><em>You already have a Knox connector for another Knox account</em>: leave it as it is, and add a <strong>new</strong> custom connector with the same address and a different name.</li>
+    <li><em>Still stuck</em>: press <strong>Ask Knox for help</strong> on your set-up page.</li>
+  </ul>
+  <p>ChatGPT, Grok and other AI apps use the same address. The set-up page shows you their clicks.</p>
+
+  <h2>2. What to say to your AI</h2>
+  <p>Start every chat with:</p>
+  <blockquote><strong>"Start Knox."</strong></blockquote>
+  <p>Your AI opens your workspace, reads your last handover and shows you a short menu. If you have more than one workspace, your AI asks which one first. Then try these three:</p>
+  <ol>
+    <li><strong>"Show me our standing orders."</strong> The rules Knox holds your AI to (see section 3).</li>
+    <li><strong>"Let's start some work on …"</strong> Say what you want done. Knox keeps it as a piece of work with its progress, so the next chat, or a colleague, can carry on.</li>
+    <li><strong>"Show me what you did today."</strong> The activity and the record of every change, with the reason beside it.</li>
+  </ol>
+  <p>Other things you can say at any time:</p>
+  <ul>
+    <li>"Load this document into Knox" (any file: it goes into your own database).</li>
+    <li>"Search my Knox memory for …" and "Save this to Knox memory."</li>
+    <li>"Set our objective to …"</li>
+    <li>"Hand over" at the end of a chat, so the next one picks up where you left off.</li>
+    <li>"Show me the Knox guide" for everything Knox can do.</li>
+  </ul>
+
+  <h2>3. Your standing orders</h2>
+  <p>Your workspace started with a set of standing orders already in force: the ground rules your AI follows when it works through Knox. They are yours, and you can change them.</p>
+  <ul>
+    <li><strong>To see them:</strong> "Show me our standing orders", or "Show me the standing order on …".</li>
+    <li><strong>To change one:</strong> ask your agent to draft the change you want. For example: <em>"Draft a change to the standing order on personal data so that …"</em>. Your AI shows you the draft. Nothing changes until you say yes.</li>
+    <li><strong>When you approve,</strong> Knox saves the new version. The old one is kept, so you can always see what the rule used to say and when it changed.</li>
+  </ul>
+  <p>Your AI never changes a standing order on its own. If it ever suggests one, it is only a draft until you approve it.</p>
+
+  <h2>4. When Knox says no</h2>
+  <p>Sometimes Knox refuses something your AI tries to do, because it breaks one of your standing orders or would store something unsafe. Your AI will tell you, in plain words, what was refused and why. Nothing was stored or changed.</p>
+  <p>You can ask your AI: "Why did Knox refuse that, and what should we do instead?" If you think the rule is wrong for you, ask your agent to draft a change to it (section 3).</p>
+
+  <h2>5. Where your things are</h2>
+  <ul>
+    <li><strong>Your account page:</strong> <a href="https://auth.knoxmembrane.com/account">https://auth.knoxmembrane.com/account</a>. Your workspace, the people in it and your connections.</li>
+    <li><strong>knox-records</strong> (on GitHub, in your own organisation): the record. Every change your AI made through Knox, with what changed, why and how it was checked. Nothing is deleted.</li>
+    <li><strong>knox-library</strong> (on GitHub, in your own organisation): your documents and guides.</li>
+    <li><strong>Your database:</strong> your memory and the documents you load, in your own workspace.</li>
+  </ul>
+  <p>You can also just ask your AI: "Where is …?"</p>
+
+  <h2>6. Getting help</h2>
+  <p>Ask your AI:</p>
+  <blockquote><strong>"Raise a Knox support ticket about …"</strong></blockquote>
+  <p>and describe the problem in your own words. Knox records it and the team picks it up. To follow it up, say "What is happening with my Knox ticket?"</p>
+
+  <p class="closing"><em>Knox: your AI does the work, you keep the rules, and the record is yours.</em></p>
+</article>
+</main>
+
+<footer style="border-top:1px solid #1c1c1c">
+  <div style="max-width:1240px;margin:0 auto;padding:40px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:#9A958A">
+    <div style="display:flex;align-items:center;gap:10px">
+      <svg width="18" height="21" viewBox="-140 -160 280 320" aria-hidden="true"><polygon points="0,-150 130,-75 130,75 0,150 -130,75 -130,-75" fill="#101010" stroke="#262524" stroke-width="8"></polygon><polygon points="0,150 130,75 0,0 -130,75" fill="#E23D28"></polygon></svg>
+      <span>Knox Membrane</span>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="/getting-started.html" style="color:#9A958A" class="h1">Getting started</a>
+      <a href="/faq.html" style="color:#9A958A" class="h1">FAQ</a>
+      <a href="/privacy.html" style="color:#9A958A" class="h1">Privacy</a>
+      <a href="/terms.html" style="color:#9A958A" class="h1">Terms</a>
+      <span>knoxmembrane.com</span>
+    </div>
+    <div style="flex-basis:100%;font-size:11px;line-height:1.6;color:#6b675e">Copy Management Services Ltd. Registered in England and Wales, company number 06316604. Registered office: Broad Oak Manor, Broad Oak End, Bramfield Road, Hertford, SG14 2JA. VAT GB912450847.</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
